@@ -55,11 +55,11 @@
 | 38 | PB-38 | 作为演示者，demo profile 能加载完整演示数据 | E6 | Should | 1 | S3 | PB-24 | `DemoDataSeeder` | ✅ 已完成（#130 + 本机实测：1 门课 / 6 账号 / 5 问题 / 1 悬赏；尚未纳入自动化测试） |
 | 39 | PB-39 | 作为团队，我们需要 Discovery 应用层单元测试（验证投影幂等） | E6 | Must | 3 | S3 | PB-32 | `co-discovery-application/src/test` | ✅ 已完成（32 个用例） |
 | 40 | PB-40 | 作为管理员，我可以禁用违规账号并使其立即下线（ADR-003） | E1 | Should | 5 | S4 | PB-05 | `User.disable` + 服务/接口/会话清理 | ✅ 已完成（#60/#61 实现，#121 端到端验证会话立即失效；Issue #108 已关） |
-| 41 | PB-41 | 作为用户，我可以查看和修改个人资料（学院、班级） | E1 | Could | 3 | S4 | PB-05 | Identity 扩展 | 🟡 后端已实现（#148，领域/应用/接口 + 6 例测试，CI 绿）；前端与认领待 S4 计划会 |
+| 41 | PB-41 | 作为用户，我可以查看和修改个人资料（学院、班级） | E1 | Could | 3 | S4 | PB-05 | Identity 扩展 | ✅ 已完成（#148 四层：`User.updateProfile` → `UserProfileService` → `PUT /api/v1/auth/me` → `/profile` 页面；6 例单测 + 1 例 FlowIT，CI 四段全绿；Issue #109 已关） |
 | 42 | PB-42 | 作为用户，我获得更好的前端体验：分页/骨架屏/错误重试、Markdown 实时预览 | E7 | Should | 3 | S4 | PB-19 | `frontend/` | ⬜ 未开始（Markdown 输入与渲染沿用 S1；分页、骨架屏、错误重试、实时预览均未做） |
 | 43 | PB-43 | 作为用户，通知红点实时刷新（SSE 替代 30 秒轮询） | E7 | Could | 5 | S4 | PB-36 | 前端 + 新接口 | ⬜ 未开始 |
 | 44 | PB-44 | 作为运维者，我可以在 Grafana 看到发件箱积压、死信、对账不一致等指标 | E6 | Should | 2 | S4 | PB-04 | `deploy/prometheus.yml`、Grafana | ✅ 已完成（#136：发件箱积压/死信/对账/延迟四类指标 + 面板 JSON 代码化） |
-| 45 | PB-45 | 作为团队，我们对问题列表做压测并验证缓存命中 | E6 | Could | 3 | S4 | PB-07 | 压测脚本 | ⬜ 未开始 |
+| 45 | PB-45 | 作为团队，我们对问题列表做压测并验证缓存命中 | E6 | Could | 3 | S4 | PB-07 | 压测脚本 | ✅ 已完成（#164 脚本 + A/B 报告：开缓存 4,371 RPS / p95 3.9ms，关缓存 926 RPS / p95 15.9ms；`MONITOR` 实测命中率 99.99%；`nocache` profile 供复测） |
 | 46 | PB-46 | 作为干系人，我可以用 docker compose 一键部署 v1.0 并阅读 Release Notes | E6 | Must | 2 | S4 | PB-02 | GitHub Release、镜像 | 🟡 `deploy/` 与 Deploy Smoke 已跑通（#124）；v1.0.0 Release Notes 随发布冲刺补齐 |
 | 47 | PB-47 | 作为管理员，我有管理页面：认证学生、创建教职工账号 | E1 | Could | 3 | S4 | PB-05 | 前端 + 已有接口 | ⬜ 未开始 |
 | 48 | PB-48 | 作为教师，我可以审批学生的选课申请 | E1 | Won't | 8 | — | — | Identity 扩展（留作后续） | ⛔ 本期不做 |
