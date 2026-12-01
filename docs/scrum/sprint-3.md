@@ -64,7 +64,7 @@
 | :-- | :-- | :-- |
 | 计划 / 完成点数 | 31 / 31（9 条 PBI 全部实现；8 条 Issue 已关闭，PB-38 待关 #106） | 本节 §2 |
 | 速度 | 31 点（S1 43、S2 42；S3 以验证与收口为主，承诺点数主动下调） | 本节 |
-| 合并 PR 数 / 平均周转 | 18 个 / 平均 18.5 h（11-20 ~ 11-28，含 #117 的 main 同步与 #134 的合并提交；#133、#137 仍在评审） | GitHub API |
+| 合并 PR 数 / 平均周转 | 34 个 / 平均 24.6 h（11-20 ~ 12-01，含 #117 的 main 同步与 #134/#150/#157 的合并提交；#133 已关闭） | GitHub API |
 | CI 红灯次数 / 平均恢复 | 2 次（CI Pipeline #164、Deploy Smoke #1，均在 11-26 当日修复；另有 1 次 `tmp/if-semantics` 探针实验失败，不计入） | Actions |
 | 端到端测试 | `e2e` job `Tests run: 6`（`CampusOverflowFlowIT` 5 + `DisableUserSessionRevocationIT` 1），CI run `46030936902`；本地 `mvn verify` 497 例全绿（#67） | `mvn verify` |
 | 领域覆盖率 | 要求 ≥ 70%，门禁已设 0.75（#62），`mvn verify` 通过（`co-discovery-domain` 已补至 100%） | JaCoCo |
