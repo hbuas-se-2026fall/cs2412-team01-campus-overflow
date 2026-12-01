@@ -1,78 +1,119 @@
 # 问题列表压测报告（PB-45 / #113）
 
-> 目的：给「问题列表」这个最热的读接口一个**可信的数字**，而不是"应该挺快"。
-> 状态：**本机实测完成**，但 PB-45 的「验证缓存命中」这一半**无法完成**——代码里没有缓存层，见 §4。
+> 目的：给「问题列表」这个最热的读接口一个**可信的数字**，并回答 #113 验收标准里的
+> 「开缓存 vs 关缓存，P95 差多少」。
+> 状态：**已完成**。初版结论（"代码里没有缓存"）被评审指出有误，本版按事实重写，并补了对照组。
 
 ## 1. 环境
 
 | 项 | 值 |
 | :-- | :-- |
 | 机器 | i9-13900H（14 核 / 20 线程）、15.7 GB RAM、Windows 11 家庭版 26300 |
-| 运行时 | Temurin JDK 21.0.13.1、MySQL 8.0.28、Redis 5.0.14、nginx 1.26.2 |
-| 应用 | `campus-overflow.jar`，profile `dev,demo`，端口 8081 |
-| 链路 | **nginx 8080 → 后端 8081 → MySQL**（压的是完整链路，不是直连后端） |
+| 运行时 | Temurin JDK 21.0.13.1、MySQL 8.0.28、Redis 5.0.14（`E:\co-redis`）、nginx 1.26.2 |
+| 应用 | `campus-overflow.jar`，profile `dev,demo`，后端 8081，nginx 8080 |
 | 数据量 | 演示数据 **5 条问题**（`DemoDataSeeder`） |
 
-## 2. 方法
+## 2. 列表缓存的事实（先纠正初版）
 
-`scripts/load-test.mjs`（Node 20，零依赖，自带 `fetch`）：
+初版写「代码里没有缓存」，理由是 `grep @Cacheable` 为 0。**这是错的**：项目用的是**手写 Cache-Aside**，不是注解式缓存。
+
+| 位置 | 作用 |
+| :-- | :-- |
+| `co-qa-application/.../port/QuestionListCache.java` | 端口：`get` / `put` / `invalidateAll` |
+| `co-qa-application/.../query/QuestionQueryService.java:47` | `list()` 先 `cache.get`，未命中再查库并 `cache.put` |
+| `co-qa-infrastructure/.../cache/RedisQuestionListCache.java` | Redis 实现：key = `qa:list:{gen}:{filter}:{page}:{size}`，TTL 60~74 s（带抖动），写操作把 `qa:list:gen` 加 1 做代际失效 |
+
+所以「缓存命中率」**不是 N/A，是可以测的**——本版给了实测值（§4）。
+
+## 3. 方法
+
+`scripts/load-test.mjs`（Node 20，零依赖）：
 
 ```bash
-node scripts/load-test.mjs --url http://127.0.0.1:8080 --path /api/v1/questions --duration 20 --concurrency 10
+node scripts/load-test.mjs --url http://127.0.0.1:8081 --path /api/v1/questions \
+  --duration 20 --concurrency 10 --warmup 3
 ```
 
 - 预热 3 秒不计入；
-- 每个请求**读完 body** 才算完成（避免只测到首字节）；
+- 每个请求**读完 body** 才算完成；
 - 统计 RPS、错误率、p50/p95/p99/max 与状态码分布。
 
-## 3. 结果
+对照组通过 profile 切换，**同一份代码、同一台机器**：
 
-| 并发 | 时长 | 请求数 | **RPS** | 错误率 | p50 | p95 | p99 | max |
-| --: | --: | --: | --: | --: | --: | --: | --: | --: |
-| 10 | 20 s | 46,904 | **2,344.5** | 0 % | 3.3 ms | 7.7 ms | 25.5 ms | 41.0 ms |
-| 30 | 20 s | 49,009 | **2,449.8** | 0 % | 9.1 ms | 40.6 ms | 54.4 ms | 115.7 ms |
+| 组 | 启动参数 | 缓存实现 |
+| :-- | :-- | :-- |
+| 开缓存 | `SPRING_PROFILES_ACTIVE=dev,demo` | `RedisQuestionListCache`（`@Profile("!nocache")`） |
+| 关缓存 | `SPRING_PROFILES_ACTIVE=dev,demo,nocache` | `NoopQuestionListCache`（本 PR 新增，`@Profile("nocache")`） |
 
-两个并发档，状态码全部 `200`，**零错误**。
+## 4. 结果
 
-**结论一：吞吐已饱和。** 并发从 10 涨到 30（3 倍），RPS 只从 2344 涨到 2450（+4.5%），延迟却涨了 5 倍（p95 7.7 → 40.6 ms）——典型的排队现象，瓶颈在服务端而不是压测端。
+### 4.1 开 vs 关（直连后端 8081）
 
-**结论二：延迟远低于目标。** `QS-01` 要求 P95 ≤ 300 ms，实测在 30 并发下是 **40.6 ms**，有一个数量级的余量。
+| 组 | 并发 | 请求数 | **RPS** | 错误率 | p50 | **p95** | p99 | max |
+| :-- | --: | --: | --: | --: | --: | --: | --: | --: |
+| **开缓存** | 10 | 87,422 | **4,370.9** | 0 % | 2.1 ms | **3.9 ms** | 5.1 ms | 21.5 ms |
+| 关缓存 | 10 | 18,529 | 926.3 | 0 % | 10.2 ms | 15.9 ms | 18.1 ms | 32.5 ms |
+| **开缓存** | 30 | 86,466 | **4,323.1** | 0 % | 6.6 ms | **9.8 ms** | 13.4 ms | 24.3 ms |
+| 关缓存 | 30 | 24,762 | 1,237.0 | 0 % | 24.1 ms | 30.9 ms | 35.7 ms | 51.1 ms |
 
-## 4. 「缓存命中」这一半做不了 —— 代码里没有缓存
+**缓存的收益**：
 
-```bash
-grep -rn "@Cacheable\|@EnableCaching" backend/ | wc -l
-# 0
-```
+| 并发 | 吞吐提升 | P95 降低 |
+| --: | --: | --: |
+| 10 | **4.72×**（926 → 4,371 RPS） | **4.1×**（15.9 → 3.9 ms） |
+| 30 | **3.49×**（1,237 → 4,323 RPS） | **3.2×**（30.9 → 9.8 ms） |
 
-全仓 **0 处** `@Cacheable` / `@EnableCaching`，也没有 Spring Cache 的 `CacheManager` 配置。所以：
+两个并发档、零错误。开缓存时 10→30 并发 RPS 几乎不变（4371→4323），但 p95 从 3.9 涨到 9.8 ms——**瓶颈已从数据库转到服务端线程/连接**。
 
-- 每一次 `GET /api/v1/questions` 都**真的查了一次 MySQL**；
-- 「缓存命中率」没有分母，**这项指标不适用（N/A）**，不能编一个数字出来。
+### 4.2 经 nginx 的完整链路（8080 → 8081）
 
-这本身是个有意义的结论：**当前不需要缓存也能扛住 2.4k RPS**，因为演示数据只有 5 条、查询走了索引。只有在数据量上来之后，缓存才值得引入。
+| 并发 | 请求数 | RPS | p50 | p95 | p99 |
+| --: | --: | --: | --: | --: | --: |
+| 10 | 46,904 | 2,344.5 | 3.3 ms | 7.7 ms | 25.5 ms |
+| 30 | 49,009 | 2,449.8 | 9.1 ms | 40.6 ms | 54.4 ms |
 
-## 5. 局限（别把这组数字吹大）
+**注意**：同样的开缓存配置，直连后端 4,371 RPS，经 nginx 只有 2,345 RPS（**掉 46%**）。nginx 在 Windows 上是单进程模型，这组数字反映的是 **Windows 版 nginx 的上限**，不是应用的——Linux 容器里不会这么差（CI 的 Deploy Smoke 跑在 Linux 上）。
+
+### 4.3 缓存命中率（Redis `MONITOR` 实测）
+
+用 `redis-cli MONITOR` 抓 10 秒、10 并发，只数列表 key：
+
+| 指标 | 值 |
+| :-- | :-- |
+| `GET qa:list:*` | 49,599 |
+| `SET qa:list:*`（未命中回源后写回） | 5 |
+| **命中率** | **99.99%** |
+
+5 次未命中正好对应预热与首个请求（5 条演示数据不同分页/筛选组合）。**这组数据同时证明 §4.1 的吞吐确实来自缓存命中**，而不是"没缓存也能跑这么快"。
+
+> 为什么不用 `INFO stats` 的 `keyspace_hits`：会话（`co:session:*`）与代际号（`qa:list:gen`）的读也会被算成命中，会把比例刷高。`MONITOR` 按 key 前缀过滤才是准的。
+
+## 5. 局限
 
 | 局限 | 影响 |
 | :-- | :-- |
 | 本机 localhost，无网络往返 | 真实部署要加 RTT，P95 会变差 |
-| 数据量只有 5 条问题 | 数据量增大后分页与排序成本会上升，需复测 |
-| 单机单实例，无连接池调优 | 不代表集群表现 |
-| 未压写接口 | `POST /questions`、投票等写路径完全没测 |
+| 数据量只有 5 条问题 | 数据量增大后分页与排序成本上升，缓存收益可能更大，需复测 |
+| 单机单实例，未调连接池/线程池 | 不代表集群表现 |
+| `MONITOR` 本身有开销 | §4.3 那轮 RPS（2433）低于 §4.1 的 4371，命中率用同一轮内的 GET/SET 比值计算，不受影响 |
+| **未压写接口** | `POST /questions`、投票等写路径完全没测 |
 
-## 6. 建议
+## 6. 结论与建议
 
-1. **暂时不加缓存**：2.4k RPS 对课程项目足够，加缓存会引入失效策略与一致性负担；
-2. **写路径单独压**：投票与发帖涉及事务与乐观锁，风险比读高；
-3. **数据量到千级后复测**：用同一脚本换 `--path` 即可；
-4. 若要加缓存，先明确失效时机（新问题发布后多久可见），再上 `@Cacheable`，否则会出现「发完帖刷不出来」。
+1. **缓存有效且必要**：3.2~4.7 倍的吞吐与延迟差，且命中率 99.99%，说明查询参数重复度高；
+2. **P95 远优于目标**：QS-01 要求 ≤ 300 ms，开缓存 30 并发下 9.8 ms；
+3. **Windows 版 nginx 是瓶颈**：经 nginx 吞吐掉 46%，压测建议直连后端，或换成 Linux 环境；
+4. **下一步压写路径**：投票与发帖涉及事务与乐观锁，风险比读高；
+5. `nocache` profile 保留下来，后续性能回归可以复用同一套对照方法。
 
 ## 7. 复现
 
 ```bash
-# 1) 起服务（本机原生栈）
+# 起服务（本机原生栈）
 powershell -ExecutionPolicy Bypass -File start-stack.ps1
-# 2) 压测
-node scripts/load-test.mjs --url http://127.0.0.1:8080 --path /api/v1/questions --duration 20 --concurrency 30
+
+# 开缓存
+powershell -ExecutionPolicy Bypass -File ab-cache.ps1 -Profiles 'dev,demo' -Tag cache
+# 关缓存
+powershell -ExecutionPolicy Bypass -File ab-cache.ps1 -Profiles 'dev,demo,nocache' -Tag nocache
 ```
