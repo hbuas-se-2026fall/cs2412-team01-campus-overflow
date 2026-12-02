@@ -53,6 +53,15 @@ export interface BountyView {
   winnerId: number | null;
   answerId: number | null;
 }
+/**
+ * 管理端用户视图（后端 UserView）。注意 `maskedUsername`——后端对学号/工号做了脱敏，
+ * 不是 `username`，照 UserSummary 的字段名写会拿到 undefined。
+ */
+export interface UserView {
+  id: number; maskedUsername: string; displayName: string; role: Role; verified: boolean;
+  college?: string; className?: string; createdAt: string;
+}
+
 export interface LeaderboardEntry { rank: number; userId: number; displayName: string; verified: boolean; score: number }
 export interface Notification { id: number; type: string; title: string; link: string; read: boolean; createdAt: string }
 export interface ReputationProfile {

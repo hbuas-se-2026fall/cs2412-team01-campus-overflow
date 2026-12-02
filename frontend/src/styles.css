@@ -112,3 +112,20 @@ button.danger:hover { border-color: var(--danger); background: #fff5f5; }
   .course-head { flex-direction: column; }
   .course-card { align-items: flex-start; flex-direction: column; }
 }
+
+/* 管理页（PB-47）：列表 + 操作列，比 .form-page 宽，所以单独一个容器 */
+.admin-page { display: flex; flex-direction: column; gap: 12px; }
+.admin-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.admin-head h1 { font-size: 24px; margin: 0 0 4px; }
+.admin-head p { margin: 0; }
+.admin-bar { display: flex; align-items: center; gap: 12px; }
+.admin-page .board { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.admin-page .board td, .admin-page .board th { vertical-align: middle; }
+.admin-page .board select { padding: 4px 8px; font-size: 14px; }
+.admin-page .board .actions { margin-top: 0; }
+.admin-pager { display: flex; align-items: center; gap: 12px; justify-content: center; }
+.admin-foot { font-size: 13px; margin-top: 8px; }
+@media (max-width: 760px) {
+  .admin-head { flex-direction: column; }
+  .admin-page .board { font-size: 14px; }
+}
