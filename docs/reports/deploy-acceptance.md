@@ -122,6 +122,8 @@ bash deploy/deploy.sh rollback
 | :-- | :-- | :-- | :-- | :-- |
 | 2026-11-26 | GitHub Actions `ubuntu-latest` | CI | 通过 | run `45727743269`（[deploy-smoke.md](deploy-smoke.md)） |
 | 2026-11-26 | Windows 11 + Docker Desktop 29.9.3 | 见 PR #128 | 通过 | [deploy-smoke.md](deploy-smoke.md) 的「本机实测」 |
+| **2026-11-30** | 本机原生栈（Win11 26300 + JDK 21 + MySQL 8.0.28 + Redis + nginx，`dev,demo`） | @fxs0917 | **8/8 通过** | 见 §8.1 |
+| **2026-11-30** | WSL2 Alpine 3.20 + Docker 26.1.5 + Compose v2.27（`deploy/docker-compose.prod.yml`，`prod`） | @fxs0917 | **8/8 通过** | 见 §8.2 |
 | 待填 | 干净 Linux 服务器（v1.0.0 tag） | 待填 | 待跑 | — |
 
 ## 7. 失败排查
@@ -134,3 +136,76 @@ bash deploy/deploy.sh rollback
 | 拉镜像超时 `dial tcp 185.45.7.185:443` | 镜像仓库域名被解析到错误 IP | 配 `registry-mirrors` 加速源 |
 | `deploy.sh` 卡在「等待后端就绪」 | 数据库未起来 / `CO_FIELD_KEY` 非法 / Flyway 迁移失败 | `docker logs co-backend-prod --tail 100` |
 | 中文搜索无结果 | MySQL 未按 compose 参数启动（`ngram_token_size=2`） | 用 `deploy/docker-compose.prod.yml` 起的库，别换成自建库 |
+
+## 8. 本机实测明细（2026-11-30）
+
+同一天在同一台机器上跑了两遍：一遍**原生栈**（不用 Docker，便于排查），一遍**compose 生产编排**。
+两遍的八条断言都是 8/8，结果可以互相印证。
+
+### 8.1 原生栈（`http://localhost:8080`）
+
+| 组件 | 版本 | 备注 |
+| :-- | :-- | :-- |
+| OS | Windows 11 家庭版 26300 | 非管理员账号 |
+| JDK | Temurin 21.0.13.1 | 便携版 zip |
+| Maven | 3.9.16 | 构建后端 jar |
+| MySQL | 8.0.28 | `ngram_token_size=2`、utf8mb4、UTC |
+| Redis | 5.0.14（tporadowski Windows 版） | **必须放在不含 `\users` 的路径**，见 §8.3 |
+| nginx | 1.26.2 | 静态前端 + `/api`、`/actuator/health` 反代 |
+| 后端 | `campus-overflow.jar` | `SPRING_PROFILES_ACTIVE=dev,demo`，端口 8081 |
+| 端口映射 | nginx 8080 → 后端 8081 | 与 compose 的 web→backend 同构 |
+
+实测（22:08 启动，22:22 复跑）：
+
+| # | 断言 | 实测输出 |
+| --: | :-- | :-- |
+| 1 | `GET /` | `200`（index.html，430 字节） |
+| 2 | `GET /questions` | `200`（SPA 回退） |
+| 3 | `GET /actuator/health` | `200 {"status":"UP","groups":["liveness","readiness"]}` |
+| 4 | `GET /api/v1/auth/csrf` | `200`，拿到 `XSRF-TOKEN` |
+| 5 | `POST /api/v1/auth/register` | `201` |
+| 6 | `POST /api/v1/auth/login` | `200` |
+| 7 | `GET /api/v1/auth/me` | `200 {"id":11,"username":"20269007",...}` |
+| 8 | 登出后 `GET /api/v1/auth/me` | logout `204` → me `401` |
+
+`demo` profile 数据：1 门课（CS2001）、6 个账号、5 个问题、1 个悬赏；账号 `admin01`/`T2001`/`TA3001`/`2023001~3`，密码 `Campus2026`。
+
+### 8.2 Compose 生产编排（`http://localhost:8088`）
+
+| 组件 | 版本 / 镜像 |
+| :-- | :-- |
+| Docker | 26.1.5（engine + CLI，overlay2） |
+| Compose | v2.27.0 |
+| 运行环境 | WSL2 发行版 `co-docker`（Alpine 3.20.3，内核 6.18） |
+| 镜像 | `mysql:8.0.39`、`redis:7-alpine`、`node:20-alpine`、`nginx:1.27-alpine`、`campus-overflow/backend:latest`、`campus-overflow/web:latest` |
+| Profile | `prod`（**不含 demo 数据**，符合 §0 的说明） |
+| 端口 | `WEB_PORT=8088`（避开原生栈的 8080） |
+
+`docker compose ps`：mysql / redis / backend 三个 healthy，web `Up 0.0.0.0:8088->80/tcp`。
+
+实测（22:58 构建完成，23:00 跑断言）：
+
+| # | 断言 | 实测输出 |
+| --: | :-- | :-- |
+| 1 | `GET /` | `200`（430 字节，与原生栈一致） |
+| 2 | `GET /questions` | `200` |
+| 3 | `GET /actuator/health` | `200 {"status":"UP","groups":["liveness","readiness"]}` |
+| 4 | `GET /api/v1/auth/csrf` | `200`，拿到 `XSRF-TOKEN` |
+| 5 | `POST /api/v1/auth/register` | `201` |
+| 6 | `POST /api/v1/auth/login` | `200` |
+| 7 | `GET /api/v1/auth/me` | `200 {"id":1,"username":"20279001",...}` |
+| 8 | 登出后 `GET /api/v1/auth/me` | logout `204` → me `401` |
+
+**额外验证到的两点**：
+
+- `id` 从 1 开始 → 空数据卷上 Flyway 完整跑过一遍（从零部署）；
+- `prod` profile 下注册后 `/auth/me` 的 `courses` 为空、无演示数据 → 与「生产不含 demo」一致。
+
+### 8.3 两次运行遇到的环境问题（复现时可能再遇到）
+
+| 现象 | 根因 | 处理 |
+| :-- | :-- | :-- |
+| 后端启动报 `Malformed \uxxxx encoding`（`Converters.toProperties`） | Redis 放在 `C:\Users\...` 下时，`INFO` 里的 `executable:` 路径被 Windows 版 Redis 转成小写，含 `\users`，Spring Data Redis 用 `Properties.load` 解析时把 `\u` 当 Unicode 转义 | 把 Redis 放到不含 `\u` 段的路径（本次用 `E:\co-redis`） |
+| `winget install Docker.DockerDesktop` 报 `InternetOpenUrl() failed 0x80072eff` | `desktop.docker.com` 与 `registry-1.docker.io` 在当前网络被阻断 | 改用 WSL2 + `apt/apk install docker`，镜像走 `docker.m.daocloud.io` |
+| `docker pull` 超时 | Docker Hub 直连不通 | `daemon.json` 配 `registry-mirrors`，本次实测 `hello-world` 与全部基础镜像都能拉 |
+| compose 启动时 `No swap limit support` 警告 | WSL 内核对 swap 记账的限制 | 无害；`deploy` 只设了 `memory: 1g`，未用 `memswap_limit` |

@@ -13,6 +13,7 @@ import java.util.concurrent.ThreadLocalRandom;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
@@ -22,6 +23,7 @@ import org.springframework.transaction.support.TransactionSynchronizationManager
  * 失效动作延迟到事务提交之后执行，避免并发读把提交前的旧数据重新写回缓存。
  */
 @Component
+@Profile("!nocache")
 public class RedisQuestionListCache implements QuestionListCache {
 
     private static final Logger log = LoggerFactory.getLogger(RedisQuestionListCache.class);
