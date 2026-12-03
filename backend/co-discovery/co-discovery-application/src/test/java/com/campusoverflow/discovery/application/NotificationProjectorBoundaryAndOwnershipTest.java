@@ -55,7 +55,7 @@ class NotificationProjectorBoundaryAndOwnershipTest {
                 .with(DiscoveryTestFixtures.user(3L, "王老师", Role.TEACHER))
                 .with(DiscoveryTestFixtures.user(4L, "小明", Role.STUDENT));
         qa = new StubQa().with(new QuestionRef(11L, ASKER, 1L, "红黑树怎么旋转", null, false));
-        projector = new NotificationProjector(notifications, identity, qa);
+        projector = new NotificationProjector(notifications, identity, qa, (userId, view) -> { });
     }
 
     @Nested
