@@ -19,6 +19,8 @@ import java.util.Optional;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 /** 通知中心：把上游事件转换为站内通知。幂等键 (sourceEventId, recipientId)。 */
 @Component
@@ -27,11 +29,14 @@ public class NotificationProjector {
     private final NotificationRepository notifications;
     private final IdentityApi identity;
     private final QaQueryApi qa;
+    private final NotificationPusher pusher;
 
-    public NotificationProjector(NotificationRepository notifications, IdentityApi identity, QaQueryApi qa) {
+    public NotificationProjector(NotificationRepository notifications, IdentityApi identity, QaQueryApi qa,
+                                 NotificationPusher pusher) {
         this.notifications = notifications;
         this.identity = identity;
         this.qa = qa;
+        this.pusher = pusher;
     }
 
     @EventListener
@@ -114,7 +119,27 @@ public class NotificationProjector {
         if (notifications.exists(eventId, recipientId)) {
             return;
         }
-        notifications.save(Notification.create(recipientId, type, title, link, eventId, at));
+        Notification saved = notifications.save(Notification.create(recipientId, type, title, link, eventId, at));
+        publishAfterCommit(recipientId, saved);
+    }
+
+    /**
+     * 事务提交后再推送：否则前端收到通知立刻拉列表，会读到尚未提交的数据。
+     * 与列表缓存的失效逻辑同一套约定。
+     */
+    private void publishAfterCommit(long recipientId, Notification saved) {
+        NotificationView view = new NotificationView(saved.id(), saved.type().name(), saved.title(), saved.link(),
+                saved.read(), saved.createdAt());
+        if (TransactionSynchronizationManager.isSynchronizationActive()) {
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCommit() {
+                    pusher.push(recipientId, view);
+                }
+            });
+        } else {
+            pusher.push(recipientId, view);
+        }
     }
 
     private String name(long userId) {
