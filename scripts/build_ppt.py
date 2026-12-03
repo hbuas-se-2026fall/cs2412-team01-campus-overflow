@@ -6,11 +6,14 @@ from pptx import Presentation
 from pptx.util import Inches, Pt, Emu
 from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
+from pathlib import Path
 import os
 
-BASE = r"C:\Users\86157\Desktop\软件工程\campus-overflow-student"
-SHOT = os.path.join(BASE, "docs", "final", "screenshots")
-OUT = os.path.join(BASE, "docs", "final", "campus-overflow.pptx")
+# 从脚本位置推导仓库根，clone 到任何路径都能跑（不要写死绝对路径）
+ROOT = Path(__file__).resolve().parents[1]
+SHOT = ROOT / "docs" / "final" / "screenshots"
+OUT = ROOT / "docs" / "final" / "campus-overflow.pptx"
+BASE = str(ROOT)
 
 INK = RGBColor(0x1F, 0x24, 0x2B)
 MUTED = RGBColor(0x6B, 0x72, 0x7B)
@@ -154,9 +157,9 @@ note(s, "1 分钟。三个痛点各一句，然后用里程碑说明「每两周
 # ── 3 产品全貌 ──────────────────────────────────────────
 s = slide()
 header(s, 3, "产品全貌", "从左到右讲一遍用户旅程，不逐功能念")
-img = os.path.join(SHOT, "01-list.png")
-if os.path.exists(img):
-    pic = s.shapes.add_picture(img, Inches(0.6), Inches(1.35), width=Inches(7.3))
+img = SHOT / "01-list.png"
+if img.exists():
+    pic = s.shapes.add_picture(str(img), Inches(0.6), Inches(1.35), width=Inches(7.3))
     box(s, 0.6, 1.35, 7.3, pic.height / 914400, line=LINE)
 else:
     box(s, 0.6, 1.35, 7.3, 5.2, fill=LIGHT, radius=True)
@@ -173,9 +176,9 @@ note(s, "1.5 分钟。指着截图讲一个学生从进来到被采纳的路径�
 # ── 4 架构总览 ──────────────────────────────────────────
 s = slide()
 header(s, 4, "架构总览", "模块化单体 · 四个限界上下文 · 边界由 ArchUnit 声明")
-arch = os.path.join(BASE, "docs", "final", "architecture.png")
-if os.path.exists(arch):
-    s.shapes.add_picture(arch, Inches(0.6), Inches(1.5), width=Inches(8.0))
+arch = ROOT / "docs" / "final" / "architecture.png"
+if arch.exists():
+    s.shapes.add_picture(str(arch), Inches(0.6), Inches(1.5), width=Inches(8.0))
 text(s, 9.0, 1.55, 3.9, 0.4, [("三个数字", 15, True, INK, 0)])
 text(s, 9.0, 2.02, 3.95, 4.7, [
     ("27", 26, True, ACCENT, 0),
@@ -363,7 +366,7 @@ text(s, 0.6, 1.85, 6.0, 2.4, [
 ])
 text(s, 0.6, 3.95, 6.0, 0.35, [("待改进两条", 15, True, ACCENT2, 0)])
 text(s, 0.6, 4.4, 6.0, 2.3, [
-    ("① 贡献分布不均：一人 55%，最低 7.8%", 12, False, INK, 0),
+    ("① 贡献分布不均：一人 51.6%，最低 8.4%（main 上 285 个提交）", 12, False, INK, 0),
     ("② 燃尽图 S2/S3 未逐日采集，过程数据说服力弱", 12, False, INK, 9),
 ])
 box(s, 7.0, 1.4, 5.75, 5.15, fill=WHITE, line=LINE, radius=True)

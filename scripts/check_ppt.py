@@ -3,11 +3,16 @@
 """结构检查：页数、越界、文字溢出估算。"""
 
 import os
+import sys
 import unicodedata
+from pathlib import Path
 from pptx import Presentation
 from pptx.util import Emu
 
-PATH = r"C:\Users\86157\Desktop\软件工程\campus-overflow-student\docs\final\campus-overflow.pptx"
+ROOT = Path(__file__).resolve().parents[1]
+PATH = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "docs" / "final" / "campus-overflow.pptx"
+if not PATH.exists():
+    raise SystemExit("找不到 %s（先跑 scripts/build_ppt.py 生成）" % PATH)
 prs = Presentation(PATH)
 SW, SH = prs.slide_width, prs.slide_height
 print("幻灯片尺寸: %.2f x %.2f 英寸" % (SW / 914400, SH / 914400))
