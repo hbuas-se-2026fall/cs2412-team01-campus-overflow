@@ -38,7 +38,7 @@ class NotificationProjectorTest {
                 .with(DiscoveryTestFixtures.user(3L, "王老师", Role.TEACHER))
                 .with(DiscoveryTestFixtures.user(4L, "小明", Role.STUDENT));
         qa = new StubQa().with(new QuestionRef(11L, 7L, 1L, "红黑树怎么旋转", null, false));
-        projector = new NotificationProjector(notifications, identity, qa);
+        projector = new NotificationProjector(notifications, identity, qa, (userId, view) -> { });
     }
 
     @Test
@@ -126,5 +126,34 @@ class NotificationProjectorTest {
         projector.on(e);
 
         assertThat(notifications.saved).hasSize(1);
+    }
+
+    @Test
+    @DisplayName("落库之后把通知推给接收者（PB-43）")
+    void pushesSavedNotification() {
+        java.util.List<NotificationView> pushed = new java.util.ArrayList<>();
+        NotificationProjector withPusher = new NotificationProjector(notifications, identity, qa,
+                (userId, view) -> pushed.add(view));
+
+        withPusher.on(new BadgeAwardedEvent("evt-push-1", T, 9L, "FIRST_ANSWER", "首答"));
+
+        assertThat(pushed).hasSize(1);
+        assertThat(pushed.get(0).title()).contains("首答");
+        assertThat(pushed.get(0).id()).isPositive();
+        assertThat(pushed.get(0).type()).isEqualTo("BADGE_AWARDED");
+    }
+
+    @Test
+    @DisplayName("重复事件不落库也不推送（幂等仍然成立）")
+    void doesNotPushWhenNotificationAlreadyExists() {
+        java.util.List<NotificationView> pushed = new java.util.ArrayList<>();
+        NotificationProjector withPusher = new NotificationProjector(notifications, identity, qa,
+                (userId, view) -> pushed.add(view));
+        BadgeAwardedEvent event = new BadgeAwardedEvent("evt-push-2", T, 9L, "FIRST_ANSWER", "首答");
+
+        withPusher.on(event);
+        withPusher.on(event);
+
+        assertThat(pushed).hasSize(1);
     }
 }
