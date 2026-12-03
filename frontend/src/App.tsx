@@ -31,7 +31,8 @@ function Header() {
     startPolling();
     const source = typeof EventSource !== "undefined" ? new EventSource("/api/v1/notifications/stream") : null;
     if (source) {
-      source.addEventListener("connected", () => { if (alive) stopPolling(); });
+      // 连上之后先同步一次：断线期间的通知不会被补推，靠这次拉取把未读数对齐
+      source.addEventListener("connected", () => { if (alive) { stopPolling(); load(); } });
       source.addEventListener("notification", () => { if (alive) setUnread((n) => n + 1); });
       source.addEventListener("error", () => { if (alive) startPolling(); });
     }
