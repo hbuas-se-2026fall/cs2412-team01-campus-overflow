@@ -1,6 +1,6 @@
 import type {
   BountyView, Course, LeaderboardEntry, Me, Notification, Page, QuestionDetail, QuestionSummary,
-  ReputationProfile, SearchResult,
+  ReputationProfile, Role, SearchResult, UserView,
 } from './types';
 import { textForCode } from './errors';
 
@@ -143,4 +143,18 @@ export const api = {
   notifications: () => get<Page<Notification>>('/v1/notifications'),
   unreadCount: () => get<{ count: number }>('/v1/notifications/unread-count'),
   readAll: () => request<{ updated: number }>('POST', '/v1/notifications/read-all', {}),
+
+  // 管理（PB-47）：后端 URL 级 hasRole("ADMIN")，非管理员拿到 AUTH-403，不是 ID-3001
+  // size 上限 50，PageRequest 会把越界值夹回 1–50，前端给 20
+  adminUsers: (verified: boolean, page = 1, size = 20) =>
+    get<Page<UserView>>(`/v1/admin/users?verified=${verified}&page=${page}&size=${size}`),
+  verifyUser: (userId: number) => request<void>('POST', `/v1/admin/users/${userId}/verify`, {}),
+  // 注意是 PUT 到 /{id}/role，不是 PATCH；body 只有一个 role 字段
+  changeUserRole: (userId: number, role: Role) =>
+    request<void>('PUT', `/v1/admin/users/${userId}/role`, { role }),
+  // 204，会话由后端在服务端撤销
+  disableUser: (userId: number) => request<void>('POST', `/v1/admin/users/${userId}/disable`, {}),
+  // 201，返回 { id }；工号/昵称/邮箱冲突统一 ID-2001（不是 2002/2003，那两个只走学生注册）
+  createStaff: (body: { username: string; displayName: string; email: string; password: string; role: Role; college?: string }) =>
+    request<{ id: number }>('POST', '/v1/admin/users', body),
 };
