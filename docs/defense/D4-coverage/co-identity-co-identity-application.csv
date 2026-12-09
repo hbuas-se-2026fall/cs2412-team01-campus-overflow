@@ -1,0 +1,16 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+Identity 身份与认证 :: application（用例编排）,com.campusoverflow.identity.application,UserQueryService,0,48,0,0,0,7,0,3,0,3
+Identity 身份与认证 :: application（用例编排）,com.campusoverflow.identity.application,UserView,0,27,0,0,0,1,0,1,0,1
+Identity 身份与认证 :: application（用例编排）,com.campusoverflow.identity.application,CreateCourseCommand,0,12,0,0,0,1,0,1,0,1
+Identity 身份与认证 :: application（用例编排）,com.campusoverflow.identity.application,CreateStaffCommand,0,21,0,0,0,1,0,1,0,1
+Identity 身份与认证 :: application（用例编排）,com.campusoverflow.identity.application,AuthenticationAuditService,30,0,0,0,7,0,3,0,3,0
+Identity 身份与认证 :: application（用例编排）,com.campusoverflow.identity.application,UserRegistrationService,0,120,0,6,0,24,0,6,0,3
+Identity 身份与认证 :: application（用例编排）,com.campusoverflow.identity.application,AdminUserService,0,256,2,6,0,45,2,12,0,10
+Identity 身份与认证 :: application（用例编排）,com.campusoverflow.identity.application,CourseMemberView,0,12,0,0,0,1,0,1,0,1
+Identity 身份与认证 :: application（用例编排）,com.campusoverflow.identity.application,MeView,0,30,0,0,0,1,0,1,0,1
+Identity 身份与认证 :: application（用例编排）,com.campusoverflow.identity.application,UpdateProfileCommand,0,9,0,0,0,1,0,1,0,1
+Identity 身份与认证 :: application（用例编排）,com.campusoverflow.identity.application,UserProfileService,0,58,0,4,0,11,0,5,0,3
+Identity 身份与认证 :: application（用例编排）,com.campusoverflow.identity.application,CourseService,1,314,1,13,0,49,1,20,0,14
+Identity 身份与认证 :: application（用例编排）,com.campusoverflow.identity.application,RegisterUserCommand,0,21,0,0,0,1,0,1,0,1
+Identity 身份与认证 :: application（用例编排）,com.campusoverflow.identity.application,CourseView,0,24,0,0,0,1,0,1,0,1
+Identity 身份与认证 :: application（用例编排）,com.campusoverflow.identity.application,IdentityApiImpl,1,130,1,11,0,23,1,14,0,9

@@ -1,0 +1,10 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+Q&A 问答核心 :: domain（纯 Java）,com.campusoverflow.qa.domain,Title,0,13,0,0,0,3,0,1,0,1
+Q&A 问答核心 :: domain（纯 Java）,com.campusoverflow.qa.domain,Question,14,298,3,23,4,69,6,33,3,23
+Q&A 问答核心 :: domain（纯 Java）,com.campusoverflow.qa.domain,MarkdownBody,0,48,0,2,0,9,0,5,0,4
+Q&A 问答核心 :: domain（纯 Java）,com.campusoverflow.qa.domain,Tags,0,51,0,6,0,10,0,6,0,3
+Q&A 问答核心 :: domain（纯 Java）,com.campusoverflow.qa.domain,TagName,0,38,0,4,0,8,0,4,0,2
+Q&A 问答核心 :: domain（纯 Java）,com.campusoverflow.qa.domain,Comment,18,111,0,10,3,29,3,14,3,9
+Q&A 问答核心 :: domain（纯 Java）,com.campusoverflow.qa.domain,Vote,15,86,0,6,3,24,2,13,2,10
+Q&A 问答核心 :: domain（纯 Java）,com.campusoverflow.qa.domain,Answer,11,205,1,15,3,54,3,25,2,18
+Q&A 问答核心 :: domain（纯 Java）,com.campusoverflow.qa.domain,TargetType,0,15,0,0,0,3,0,1,0,1
