@@ -48,6 +48,6 @@ $edge = 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
 
 ## 用在哪儿
 
-- `docs/final/demo-script.md` §4 的截图清单（10 张里已交付 **8 张**）；
+- `docs/final/demo-script.md` §4 的截图清单（已交付 **8 张**，另 2 张待补）；
 - PPT 的「功能演示」与「架构」两段；
 - 答辩视频的封面帧。

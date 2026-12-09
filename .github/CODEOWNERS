@@ -1,7 +1,7 @@
 # CODEOWNERS —— 第一评审责任人（按限界上下文指派，自动请求评审）
 # 规则：每个路径至少 2 名 owner；“最后匹配的规则生效”，因此通配规则放最前面。
 # 成员：@jingmo2233 = 韦国超（PO）｜@fxs0917 = 冯先顺（SM）｜@XY1897 = 宾艺涵（Q&A）
-#       @yttt697 = 陈阳（Reputation / Discovery / QA）｜@llll-b01 = 张博（前端）
+#       @yttt697 = 陈阳（Reputation / Discovery）｜@llll-b01 = 张博（前端）
 # 注意：仓库改名或成员 GitHub 用户名变更后，此处必须同步，否则评审请求会静默失效。
 
 # 兜底：任何未被下面规则覆盖的改动
