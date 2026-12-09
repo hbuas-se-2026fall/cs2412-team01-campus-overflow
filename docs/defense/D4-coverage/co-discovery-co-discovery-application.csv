@@ -1,0 +1,10 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+Discovery 内容发现 :: application（用例编排）,com.campusoverflow.discovery.application,NotificationService,0,69,0,0,0,13,0,7,0,7
+Discovery 内容发现 :: application（用例编排）,com.campusoverflow.discovery.application,NotificationView,0,21,0,0,0,1,0,1,0,1
+Discovery 内容发现 :: application（用例编排）,com.campusoverflow.discovery.application,NotificationProjector,8,263,1,19,1,59,1,20,0,11
+Discovery 内容发现 :: application（用例编排）,com.campusoverflow.discovery.application,SearchIndexProjector,0,175,0,24,0,48,0,23,0,11
+Discovery 内容发现 :: application（用例编排）,com.campusoverflow.discovery.application,RelatedQuestionView,0,18,0,0,0,1,0,1,0,1
+Discovery 内容发现 :: application（用例编排）,com.campusoverflow.discovery.application,SearchResultView.Author,0,15,0,0,0,1,0,1,0,1
+Discovery 内容发现 :: application（用例编排）,com.campusoverflow.discovery.application,SearchResultView,0,36,0,0,0,1,0,1,0,1
+Discovery 内容发现 :: application（用例编排）,com.campusoverflow.discovery.application,NotificationProjector.new TransactionSynchronization() {...},21,0,0,0,3,0,2,0,2,0
+Discovery 内容发现 :: application（用例编排）,com.campusoverflow.discovery.application,DiscoveryQueryService,0,149,0,8,0,29,0,10,0,6

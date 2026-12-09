@@ -1,0 +1,11 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+Reputation 声誉与激励 :: domain（纯 Java）,com.campusoverflow.reputation.domain,ReputationRulebook,0,47,0,12,0,12,0,11,0,5
+Reputation 声誉与激励 :: domain（纯 Java）,com.campusoverflow.reputation.domain,ReputationReason,0,52,0,4,0,10,0,6,0,4
+Reputation 声誉与激励 :: domain（纯 Java）,com.campusoverflow.reputation.domain,LedgerEntry,0,45,0,0,0,5,0,2,0,2
+Reputation 声誉与激励 :: domain（纯 Java）,com.campusoverflow.reputation.domain,ReputationAccount,0,141,0,8,0,39,0,18,0,14
+Reputation 声誉与激励 :: domain（纯 Java）,com.campusoverflow.reputation.domain,BadgeAward,0,12,0,0,0,1,0,1,0,1
+Reputation 声誉与激励 :: domain（纯 Java）,com.campusoverflow.reputation.domain,BadgePolicy,0,40,0,8,0,12,0,6,0,2
+Reputation 声誉与激励 :: domain（纯 Java）,com.campusoverflow.reputation.domain,BadgeType,0,68,0,0,0,13,0,4,0,4
+Reputation 声誉与激励 :: domain（纯 Java）,com.campusoverflow.reputation.domain,AcademicTerm,0,84,0,4,0,13,0,6,0,4
+Reputation 声誉与激励 :: domain（纯 Java）,com.campusoverflow.reputation.domain,BountyStatus,0,21,0,0,0,4,0,1,0,1
+Reputation 声誉与激励 :: domain（纯 Java）,com.campusoverflow.reputation.domain,Bounty,0,210,0,22,0,53,0,29,0,18

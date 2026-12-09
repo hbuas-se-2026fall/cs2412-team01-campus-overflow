@@ -1,0 +1,11 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+Q&A 问答核心 :: interfaces（REST 接口层）,com.campusoverflow.qa.interfaces,CommentController,31,0,0,0,6,0,2,0,2,0
+Q&A 问答核心 :: interfaces（REST 接口层）,com.campusoverflow.qa.interfaces,QuestionController,17,67,0,0,2,11,1,5,1,5
+Q&A 问答核心 :: interfaces（REST 接口层）,com.campusoverflow.qa.interfaces,TagController,17,11,0,0,2,4,1,2,1,2
+Q&A 问答核心 :: interfaces（REST 接口层）,com.campusoverflow.qa.interfaces,AnswerController,59,0,0,0,13,0,6,0,6,0
+Q&A 问答核心 :: interfaces（REST 接口层）,com.campusoverflow.qa.interfaces,CommentController.CommentRequest,15,0,0,0,1,0,1,0,1,0
+Q&A 问答核心 :: interfaces（REST 接口层）,com.campusoverflow.qa.interfaces,VoteController,19,0,0,0,4,0,2,0,2,0
+Q&A 问答核心 :: interfaces（REST 接口层）,com.campusoverflow.qa.interfaces,AnswerController.AcceptRequest,6,0,0,0,1,0,1,0,1,0
+Q&A 问答核心 :: interfaces（REST 接口层）,com.campusoverflow.qa.interfaces,VoteController.VoteRequest,12,0,0,0,1,0,1,0,1,0
+Q&A 问答核心 :: interfaces（REST 接口层）,com.campusoverflow.qa.interfaces,QuestionController.QuestionRequest,0,15,0,0,0,1,0,1,0,1
+Q&A 问答核心 :: interfaces（REST 接口层）,com.campusoverflow.qa.interfaces,AnswerController.AnswerRequest,6,0,0,0,1,0,1,0,1,0
