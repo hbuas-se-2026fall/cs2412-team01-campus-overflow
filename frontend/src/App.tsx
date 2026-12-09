@@ -19,10 +19,25 @@ function Header() {
 
   useEffect(() => {
     if (!me) return;
-    const load = () => api.unreadCount().then((r) => setUnread(r.count)).catch(() => undefined);
+    let alive = true;
+    const load = () => api.unreadCount().then((r) => { if (alive) setUnread(r.count); }).catch(() => undefined);
     load();
-    const timer = setInterval(load, 30_000);
-    return () => clearInterval(timer);
+
+    // SSE（PB-43）：新通知到达时直接 +1，省掉一次往返；连不上就退回 30 秒轮询。
+    // 先起轮询兜底，收到 connected 事件后再停——这样 SSE 握手失败时仍然有刷新。
+    let timer: number | undefined;
+    const startPolling = () => { if (timer === undefined) timer = window.setInterval(load, 30_000); };
+    const stopPolling = () => { if (timer !== undefined) { window.clearInterval(timer); timer = undefined; } };
+    startPolling();
+    const source = typeof EventSource !== "undefined" ? new EventSource("/api/v1/notifications/stream") : null;
+    if (source) {
+      // 连上之后先同步一次：断线期间的通知不会被补推，靠这次拉取把未读数对齐
+      source.addEventListener("connected", () => { if (alive) { stopPolling(); load(); } });
+      source.addEventListener("notification", () => { if (alive) setUnread((n) => n + 1); });
+      source.addEventListener("error", () => { if (alive) startPolling(); });
+    }
+
+    return () => { alive = false; stopPolling(); source?.close(); };
   }, [me]);
 
   return (
