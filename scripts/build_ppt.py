@@ -128,10 +128,10 @@ t(s, 0.85, 3.65, 11.6, 0.6, [("团队编号 cs2412-team01　｜　仓库 github.
 t(s, 0.85, 4.95, 6.2, 2.0, [
     ("成员与 Scrum 角色", 13, True, RGBColor(0x8C, 0xA0, 0xB9), 0),
     ("韦国超　产品负责人 PO", 15, False, WHITE, 10),
-    ("冯先顺　Scrum Master / 质量与发布", 15, False, WHITE, 5),
-    ("陈阳　　开发　Reputation / Discovery", 15, False, WHITE, 5),
-    ("宾艺涵　开发　Q&A / 集成测试", 15, False, WHITE, 5),
-    ("张博　　开发　前端 / 排行榜与通知", 15, False, WHITE, 5),
+    ("冯先顺　Scrum Master（S0/S4）/ 质量与发布", 15, False, WHITE, 5),
+    ("陈阳　　开发 / S2 SM　Reputation·Discovery", 15, False, WHITE, 5),
+    ("宾艺涵　开发 / S1 SM　Q&A / 集成测试", 15, False, WHITE, 5),
+    ("张博　　开发 / S3 SM　前端·排行榜与通知", 15, False, WHITE, 5),
 ])
 t(s, 7.6, 4.95, 5.2, 2.0, [
     ("答辩信息", 13, True, RGBColor(0x8C, 0xA0, 0xB9), 0),
@@ -172,23 +172,23 @@ s = slide("团队与分工", 3, "0.5 min")
 header(s, 3, "团队与分工", "每人负责的上下文、代表性 PR 与评审人")
 rows = [
         ("韦国超", "PO", "Identity 上下文、凭证与安全、发布与材料", "#136 Grafana 四面板 · #184 计分表 · #193 D1"),
-        ("冯先顺", "SM", "质量门禁、CI/CD、部署与答辩材料", "#159 deploy.sh · #187 SSE 前端 · #196 D3/D5/D6"),
-        ("陈阳", "开发", "Reputation / Discovery 上下文", "#189 ArchUnit 8 条 · #175 管理页 · #190 架构图"),
-        ("宾艺涵", "开发", "Q&A 上下文、端到端测试", "#121 禁用下线 e2e · #147 术语表 v2.0 · #201 D8"),
-        ("张博", "开发", "前端、排行榜与通知", "#51 标签筛选 · #53 契约测试 13 例 · #79 悬赏对话框"),
+        ("冯先顺", "SM（S0/S4）", "质量门禁、CI/CD、部署与答辩材料", "#159 deploy.sh · #187 SSE 前端 · #196 D3/D5/D6"),
+        ("陈阳", "开发 / S2 SM", "Reputation / Discovery 上下文", "#189 ArchUnit 8 条 · #175 管理页 · #190 架构图"),
+        ("宾艺涵", "开发 / S1 SM", "Q&A 上下文、端到端测试", "#121 禁用下线 e2e · #147 术语表 v2.0 · #201 D8"),
+        ("张博", "开发 / S3 SM", "前端、排行榜与通知", "#51 标签筛选 · #53 契约测试 13 例 · #79 悬赏对话框"),
 ]
 y = 1.25
 t(s, 0.5, y, 2.0, 0.3, [("成员", 14, True, MUTED)])
-t(s, 2.5, y, 1.2, 0.3, [("角色", 14, True, MUTED)])
-t(s, 3.8, y, 4.2, 0.3, [("负责范围", 14, True, MUTED)])
+t(s, 2.3, y, 1.9, 0.3, [("角色", 14, True, MUTED)])
+t(s, 4.3, y, 3.7, 0.3, [("负责范围", 14, True, MUTED)])
 t(s, 8.2, y, 4.6, 0.3, [("代表性 PR", 14, True, MUTED)])
 for i, (name, role, scope, prs_) in enumerate(rows):
     yy = 1.65 + i * 1.02
     if i % 2 == 0:
         rect(s, 0.5, yy - 0.08, 12.33, 0.95, fill=LIGHT)
     t(s, 0.5, yy, 2.0, 0.35, [(name, 18, True, INK)])
-    t(s, 2.5, yy, 1.2, 0.35, [(role, 16, False, ACCENT)])
-    t(s, 3.8, yy, 4.2, 0.6, [(scope, 14, False, INK)])
+    t(s, 2.3, yy, 1.95, 0.6, [(role, 13.5, False, ACCENT)])
+    t(s, 4.3, yy, 3.7, 0.6, [(scope, 13, False, INK)])
     t(s, 8.2, yy, 4.6, 0.6, [(prs_, 12.5, False, MUTED)])
 note(s, "0.5 分钟。每人一句「负责哪个上下文 + 一个 PR 号」，不要逐个念 PR。")
 
@@ -389,8 +389,8 @@ t(s, 0.5, 3.75, 6.1, 2.2, [
 rect(s, 6.8, 3.35, 6.03, 2.6, fill=WHITE, line=LINE)
 t(s, 7.05, 3.47, 5.5, 0.32, [("现场会打开 Actions 看一眼", 14, True, INK)])
 t(s, 7.05, 3.85, 5.55, 2.0, [
-    ("main 的 run #320（12-03）：变更范围 / 后端 / 前端 / 端到端 四段 success", 12.5, False, MUTED, 0),
-    ("今天这一次（#352）后端与前端已绿，端到端仍在跑 —— 现场如实说明", 12.5, False, MUTED, 8),
+    ("main 最近一次全量运行：变更范围 / 后端 / 前端 / 端到端 四段 success", 12.5, False, MUTED, 0),
+    ("现场打开 Actions 查看同一页；纯文档 PR 的前端 job 显示 skipped 属正常裁剪", 12.5, False, MUTED, 8),
     ("详细用例与覆盖率见 D4 测试报告与 D4-coverage/", 12.5, True, ACCENT, 8),
 ])
 note(s, "1 分钟。数字念三个：525 单测、94.5% 覆盖率、0.75 门禁。CI 只讲「红灯不合」，不逐个 job 念。")
@@ -410,7 +410,7 @@ t(s, 0.5, 2.42, 12.4, 0.34, [("口径：提交数含 10-22 的初始导入（a0c
 
 t(s, 0.5, 2.8, 6.2, 0.32, [("分支与评审规则", 15, True, ACCENT)])
 t(s, 0.5, 3.2, 6.3, 3.1, [
-    ("GitHub Flow：main + 短生命周期 feature 分支", 13, False, INK, 0),
+    ("main + develop 双主干 + 短生命周期 feature/docs 分支，发布走 release/*", 12.5, False, INK, 0),
     ("main 保护：2 个 Approve + 必需检查 + CODEOWNERS + 禁止绕过", 13, False, INK, 8),
     ("develop 保护：1 个 Approve + 3 个必需检查", 13, False, INK, 8),
     ("Conventional Commits，提交关联 Issue 编号", 13, False, INK, 8),
@@ -494,7 +494,7 @@ t(s, 7.05, 1.32, 5.4, 0.32, [("待改进两条", 15, True, ACCENT2)])
 t(s, 7.05, 1.72, 5.5, 1.85, [
     ("① 个人贡献口径失真：提交数含初始导入（12,194 行 / 305 文件），且同一人多身份", 12.5, False, INK, 0),
     ("② 过程数据采集不稳：燃尽图只 S1 有逐日值", 12.5, False, INK, 9),
-    ("　 已处理：D5 按「去导入代码行 + 合并 PR + 评审次数」三口径重算 → 35.8 / 25.2 / 15.3 / 13.5 / 10.2", 12, False, GREEN, 9),
+    ("　 已处理：排除初始导入口径重算（D5 §4.1）→ 最高 32.0%、最低 9.1%，无人过半", 12, False, GREEN, 9),
 ])
 rect(s, 0.5, 3.9, 12.33, 2.9, fill=LIGHT)
 t(s, 0.75, 4.05, 11.8, 0.32, [("如果重来，会改变的一项决策", 15, True, ACCENT)])
