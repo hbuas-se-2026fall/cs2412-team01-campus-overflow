@@ -62,16 +62,21 @@ chore(release): 同步 9 个提交到 main（release/v1.0.0-rc3）
 
 ### 4.1 排除初始导入的贡献（推荐引用）
 
+> **统计分支**：`origin/main` @ `0adb1f8`（= `v1.0-final` 当前指向），统计时点 2026-12-09 10:40。
+> 之所以用 `main` 而不是 `develop`：`main` 是发布线，也是评委 `git checkout v1.0-final` 得到的代码；
+> `develop` 上另有若干只存在于开发分支的提交，会把数字抬高（同一命令在 `develop` 上是 25,590 行）。
+> **标签移动后需按 `v1.0-final` 重跑一次**，占比会有小幅变化。
+
 | 成员 | 提交（不含合并，去导入） | 新增代码行（去导入） | 代码行占比 |
 | :-- | --: | --: | --: |
-| 韦国超（jingmo2233） | 68 | 8,779 | **32.0%** |
-| 冯先顺（fxs0917） | 44 | 5,800 | **21.2%** |
-| 陈阳（yttt697） | 36 | 6,477 | **23.6%** |
-| 宾艺涵（XY1897 / xy1897） | 29 | 3,842 | **14.0%** |
-| 张博（tiantian / llll-b01 / zhangbo） | 23 | 2,505 | **9.1%** |
-| 合计 | 200 | 27,403 | 100% |
+| 韦国超（jingmo2233） | 61 | 6,970 | **28.9%** |
+| 陈阳（yttt697） | 35 | 6,362 | **26.4%** |
+| 冯先顺（fxs0917） | 38 | 4,537 | **18.8%** |
+| 宾艺涵（XY1897 / xy1897） | 28 | 3,731 | **15.5%** |
+| 张博（tiantian / llll-b01 / zhangbo） | 23 | 2,505 | **10.4%** |
+| 合计 | 185 | 24,105 | 100% |
 
-数据时点：2026-12-09 10:00（`main` 302 个提交）。**结论：最高 32.0%、最低 9.1%，没有一人过半。**
+**结论：最高 28.9%、最低 10.4%，没有一人过半。**
 
 复现命令：
 
@@ -80,7 +85,7 @@ chore(release): 同步 9 个提交到 main（release/v1.0.0-rc3）
 git show --stat a0cacc5 | tail -1        # 305 files changed, 12194 insertions(+)
 
 # 逐提交统计（跳过 a0cacc5），再按人聚合；作者名需先归一
-git log --no-merges --numstat --format='@@%H %an' origin/main
+git log --no-merges --numstat --format='@@%H %an' origin/main   # 统计分支
 ```
 
 作者名归一表：`XY1897`/`xy1897` → 宾艺涵；`tiantian`/`llll-b01`/`zhangbo` → 张博。
@@ -91,10 +96,10 @@ git log --no-merges --numstat --format='@@%H %an' origin/main
 
 | 成员 | 提交（不含合并，原始） | 已合并 PR（authored） | 参与评审（次） | 主要模块 |
 | :-- | --: | --: | --: | :-- |
-| jingmo2233（韦国超） | 69 | 44 | 68 | Identity、前端、发布与材料 |
-| yttt697（陈阳） | 36 | 16 | 54 | Reputation、Discovery |
-| fxs0917（冯先顺） | 44 | 37 | 30 | 测试、文档、CI、部署 |
-| xy1897（宾艺涵） | 29 | 21 | 35 | Q&A、ADR |
+| jingmo2233（韦国超） | 61 | 44 | 68 | Identity、前端、发布与材料 |
+| yttt697（陈阳） | 35 | 16 | 54 | Reputation、Discovery |
+| fxs0917（冯先顺） | 38 | 37 | 30 | 测试、文档、CI、部署 |
+| xy1897（宾艺涵） | 28 | 21 | 35 | Q&A、ADR |
 | llll-b01（张博） | 22 | 7 | 1 | 前端、基础设施测试 |
 
 > 提交数按 `git shortlog -sne --no-merges main`；`llll-b01` 的提交部分以 `tiantian`/`zhangbo` 为作者名（同一 GitHub 账号的多个邮箱），已合并统计。
