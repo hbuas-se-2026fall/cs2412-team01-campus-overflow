@@ -1,0 +1,12 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+Identity 身份与认证 :: infrastructure（持久化与适配器）,com.campusoverflow.identity.infrastructure.security,IdentitySecurityBeans,8,0,0,0,2,0,2,0,2,0
+Identity 身份与认证 :: infrastructure（持久化与适配器）,com.campusoverflow.identity.infrastructure.security,BCryptPasswordHasher,0,17,0,0,0,5,0,3,0,3
+Identity 身份与认证 :: infrastructure（持久化与适配器）,com.campusoverflow.identity.infrastructure.security,DbUserDetailsService,36,0,0,0,5,0,3,0,3,0
+Identity 身份与认证 :: infrastructure（持久化与适配器）,com.campusoverflow.identity.infrastructure.security,RedisLoginThrottle,64,0,8,0,14,0,10,0,6,0
+Identity 身份与认证 :: infrastructure（持久化与适配器）,com.campusoverflow.identity.infrastructure.security,SecurityUser,56,0,0,0,16,0,8,0,8,0
+Identity 身份与认证 :: infrastructure（持久化与适配器）,com.campusoverflow.identity.infrastructure.crypto,FieldEncryptor,14,130,0,2,4,23,0,5,0,4
+Identity 身份与认证 :: infrastructure（持久化与适配器）,com.campusoverflow.identity.infrastructure.persistence,CourseJpaEntity,39,0,0,0,15,0,8,0,8,0
+Identity 身份与认证 :: infrastructure（持久化与适配器）,com.campusoverflow.identity.infrastructure.persistence,UserRepositoryAdapter,207,0,4,0,35,0,13,0,11,0
+Identity 身份与认证 :: infrastructure（持久化与适配器）,com.campusoverflow.identity.infrastructure.persistence,UserJpaEntity,87,0,0,0,28,0,24,0,24,0
+Identity 身份与认证 :: infrastructure（持久化与适配器）,com.campusoverflow.identity.infrastructure.persistence,CourseRepositoryAdapter,157,0,2,0,26,0,13,0,12,0
+Identity 身份与认证 :: infrastructure（持久化与适配器）,com.campusoverflow.identity.infrastructure.persistence,CourseMemberJpaEntity,37,0,0,0,14,0,8,0,8,0
