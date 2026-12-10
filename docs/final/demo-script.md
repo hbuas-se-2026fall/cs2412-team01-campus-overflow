@@ -26,7 +26,7 @@ cd deploy && docker compose -f docker-compose.prod.yml --env-file .env up -d --b
 
 | 时间 | 讲什么 | 怎么操作 | 预期 / 证据 |
 | --: | :-- | :-- | :-- |
-| 1 min | 产品愿景、团队分工 | 打开 GitHub → Insights → Contributors，指出 5 人分工与提交分布 | 贡献图；对分工作一句解释（谁负责 QA / Reputation / Discovery / 测试与发布） |
+| 1 min | 产品愿景、团队分工 | 打开 GitHub → Insights → Contributors，指出 5 人分工与提交分布 | 贡献图；对分工作一句解释（谁负责 Q&A / Reputation / Discovery / 测试与发布） |
 | 2 min | 架构：上下文映射、模块结构、一条 ADR | 打开 `docs/ddd/context-map.md`、`backend/` 模块树；翻到 ADR-003 讲取舍；现场运行 `mvn test -pl co-bootstrap -Dtest=ArchitectureTest` | FF-1~FF-6 全绿的测试输出 |
 | 6 min | 功能闭环 | 见下方「3. 功能演示十步」 | 每一步都有可见变化（分数、徽章、通知） |
 | 2 min | 质量 | Actions 最近一次全量运行（后端/前端/端到端/部署冒烟）、JaCoCo 报告、`CampusOverflowFlowIT` 的 `Tests run` 行；讲事件重放的幂等 | run `46030936902`；`ReputationReplayIdempotencyTest` |
@@ -70,14 +70,19 @@ cd deploy && docker compose -f docker-compose.prod.yml --env-file .env up -d --b
 | :-- | :-- | :-- |
 | `01-list.png` | 首页问题列表 | 至少 5 个问题，含标签与分数 |
 | `02-detail.png` | 问题详情 | 认证标记 + 已采纳 + 悬赏倒计时同框 |
-| `03-reputation.png` | 声誉档案 | 流水与总分 |
-| `04-badge.png` | 徽章 | 至少一枚已获得 |
-| `05-leaderboard.png` | 排行榜 | 周榜有数据 |
-| `06-search.png` | 搜索结果 | `q=跳表` 有命中 |
-| `07-notification.png` | 通知 | 未读数 >0 |
-| `08-ci.png` | Actions | 后端/前端/端到端/部署冒烟四段 success |
-| `09-coverage.png` | JaCoCo 报告 | 领域层覆盖率 ≥ 75% |
-| `10-swagger.png` | Swagger UI | 接口分组 |
+| `03-courses.png` | 课程页 | `CS2001 数据结构`（演示课程） |
+| `04-leaderboard.png` | 排行榜 | 周榜有数据 |
+| `05-login.png` | 登录/注册页 | — |
+| `06-swagger.png` | Swagger UI | 接口按上下文分组 |
+| `07-profile.png` | 我的资料（PB-41） | 学院/班级可编辑 |
+| `08-notifications.png` | 通知中心 | 未读数 >0 |
+
+待补 2 张（需登录并走一遍「发起悬赏 → 采纳」，答辩现场截或按 [screenshots/README.md](screenshots/README.md) 的方法补）：
+
+| 页面 | 要拍到的状态 |
+| :-- | :-- |
+| 声誉档案 | 流水与总分 |
+| 悬赏倒计时 | 问题详情页悬赏倒计时 |
 
 ## 5. 预设问答（2 分钟环节）
 

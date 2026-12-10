@@ -1,0 +1,17 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+Reputation 声誉与激励 :: application（用例编排）,com.campusoverflow.reputation.application,ReputationQueryService,0,155,0,16,0,23,0,14,0,6
+Reputation 声誉与激励 :: application（用例编排）,com.campusoverflow.reputation.application,BadgeService,0,46,0,2,0,11,0,3,0,2
+Reputation 声誉与激励 :: application（用例编排）,com.campusoverflow.reputation.application,BountyService,7,386,1,15,1,75,2,16,1,9
+Reputation 声誉与激励 :: application（用例编排）,com.campusoverflow.reputation.application,ReputationApiImpl,0,67,0,4,0,13,0,6,0,4
+Reputation 声誉与激励 :: application（用例编排）,com.campusoverflow.reputation.application,LedgerEntryView,0,24,0,0,0,1,0,1,0,1
+Reputation 声誉与激励 :: application（用例编排）,com.campusoverflow.reputation.application,ReputationEventHandlers,0,161,0,8,0,35,0,12,0,8
+Reputation 声誉与激励 :: application（用例编排）,com.campusoverflow.reputation.application,LeaderboardStore.Entry,0,9,0,0,0,1,0,1,0,1
+Reputation 声誉与激励 :: application（用例编排）,com.campusoverflow.reputation.application,ReputationProfileView.BadgeView,0,15,0,0,0,1,0,1,0,1
+Reputation 声誉与激励 :: application（用例编排）,com.campusoverflow.reputation.application,ReputationProfileView,0,21,0,0,0,1,0,1,0,1
+Reputation 声誉与激励 :: application（用例编排）,com.campusoverflow.reputation.application,LeaderboardEntryView,0,18,0,0,0,1,0,1,0,1
+Reputation 声誉与激励 :: application（用例编排）,com.campusoverflow.reputation.application,ReconciliationService,0,61,0,4,0,13,0,4,0,2
+Reputation 声誉与激励 :: application（用例编排）,com.campusoverflow.reputation.application,LeaderboardService,0,147,0,14,0,32,0,12,0,5
+Reputation 声誉与激励 :: application（用例编排）,com.campusoverflow.reputation.application,ReconciliationService.Mismatch,0,12,0,0,0,1,0,1,0,1
+Reputation 声誉与激励 :: application（用例编排）,com.campusoverflow.reputation.application,LeaderboardPeriod,0,27,0,0,0,5,0,1,0,1
+Reputation 声誉与激励 :: application（用例编排）,com.campusoverflow.reputation.application,BountyView,0,33,0,0,0,1,0,1,0,1
+Reputation 声誉与激励 :: application（用例编排）,com.campusoverflow.reputation.application,ReputationLedgerService,0,94,0,4,0,17,0,6,0,4
