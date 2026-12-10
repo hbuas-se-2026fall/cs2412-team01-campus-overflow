@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api, errorMessage } from '../api';
 import { useAuth } from '../auth';
 import type { Answer, BountyView, Comment, Me, QuestionDetail } from '../types';
+import { MarkdownEditor, MARKDOWN_MAX_LENGTH } from '../markdown';
 
 export function QuestionDetailPage() {
   const { id } = useParams();
@@ -160,9 +161,14 @@ export function QuestionDetailPage() {
         {me ? (
           <section className="answer-form">
             <h3>写回答</h3>
-            <textarea rows={8} value={draft} onChange={(e) => setDraft(e.target.value)}
-                      placeholder="支持 Markdown，代码请使用 ``` 包裹" />
-            <button className="primary" onClick={() => act(async () => {
+            <MarkdownEditor value={draft} onChange={setDraft} rows={8}
+                            placeholder="至少 10 字，支持 Markdown，代码请使用 ``` 包裹" />
+            <button className="primary"
+                    disabled={draft.length > MARKDOWN_MAX_LENGTH}
+                    onClick={() => act(async () => {
+              if (draft.length > MARKDOWN_MAX_LENGTH) {
+                throw new Error(`回答超过 ${MARKDOWN_MAX_LENGTH} 字符上限`);
+              }
               await api.answer(q.id, draft);
               setDraft('');
             }, '回答已提交')}>提交回答
@@ -389,6 +395,10 @@ function EditQuestionForm({ question, onDone }: { question: QuestionDetail; onDo
       setError('标题和正文都不能为空');
       return;
     }
+    if (body.length > MARKDOWN_MAX_LENGTH) {
+      setError(`正文超过 ${MARKDOWN_MAX_LENGTH} 字符上限，请精简后保存。`);
+      return;
+    }
     setSaving(true);
     setError('');
     try {
@@ -414,9 +424,8 @@ function EditQuestionForm({ question, onDone }: { question: QuestionDetail; onDo
       <label>标题
         <input value={title} maxLength={150} onChange={(e) => setTitle(e.target.value)} />
       </label>
-      <label>正文（Markdown）
-        <textarea rows={10} value={body} onChange={(e) => setBody(e.target.value)} />
-      </label>
+      <MarkdownEditor value={body} onChange={setBody} rows={10}
+                      placeholder="至少 20 字，支持 Markdown" />
       <label>标签（1–5 个）
         <input value={tags} onChange={(e) => setTags(e.target.value)} />
       </label>
@@ -441,6 +450,10 @@ function EditAnswerForm({ answer, onDone }: { answer: Answer; onDone: () => void
       setError('回答内容不能为空');
       return;
     }
+    if (body.length > MARKDOWN_MAX_LENGTH) {
+      setError(`回答超过 ${MARKDOWN_MAX_LENGTH} 字符上限，请精简后保存。`);
+      return;
+    }
     setSaving(true);
     setError('');
     try {
@@ -459,9 +472,8 @@ function EditAnswerForm({ answer, onDone }: { answer: Answer; onDone: () => void
 
   return (
     <div className="edit-form">
-      <label>回答内容（Markdown）
-        <textarea rows={10} value={body} onChange={(e) => setBody(e.target.value)} />
-      </label>
+      <MarkdownEditor value={body} onChange={setBody} rows={10}
+                      placeholder="至少 10 字，支持 Markdown" />
       {error && <p className="error" role="alert">{error}</p>}
       <div className="actions">
         <button className="primary" disabled={saving} onClick={() => void save()}>{saving ? '保存中…' : '保存'}</button>
