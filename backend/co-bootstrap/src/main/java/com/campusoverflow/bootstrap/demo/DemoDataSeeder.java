@@ -25,6 +25,7 @@ import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * 演示数据（仅 demo profile 生效）：一门课、6 个账号、20 个问题、15 种标签，覆盖提问→回答→投票→认证→采纳→评论→悬赏全链路。
@@ -63,6 +64,7 @@ public class DemoDataSeeder implements ApplicationRunner {
     }
 
     @Override
+    @Transactional
     public void run(ApplicationArguments args) {
         if (identity.findByDisplayName("系统管理员").isPresent()) {
             log.info("演示数据已存在，跳过初始化");
@@ -90,7 +92,10 @@ public class DemoDataSeeder implements ApplicationRunner {
         Actor ming = new Actor(mingId, "小明", Role.STUDENT);
         Actor hong = new Actor(hongId, "小红", Role.STUDENT);
         Actor gang = new Actor(gangId, "小刚", Role.STUDENT);
-        List.of(mingId, hongId, gangId).forEach(id -> admins.verify(admin, id));
+        // 留一个未认证的学生（小刚），用于演示「管理员在 /admin 认证学生」（D6 第 8 步）。
+        // 未认证不影响发帖/回答（认证只影响徽章与管理员列表归类，见用户手册 §10.1），
+        // 因此他仍可作为 q2 / q4 的作者参与演示。
+        List.of(mingId, hongId).forEach(id -> admins.verify(admin, id));
 
         long courseId = courses.create(teacher, new CreateCourseCommand("CS2001", "数据结构", "2026-秋"));
         courses.join(ta, courseId);
