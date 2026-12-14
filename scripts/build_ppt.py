@@ -100,7 +100,7 @@ def rect(s, x, y, w, h, fill=None, line=None, radius=True):
 
 
 def footer(s, page, total=14):
-    t(s, 0.5, 7.02, 7.0, 0.28, [("cs2412-team01 · CampusOverflow · v1.0-final", 11, False, MUTED)])
+    t(s, 0.5, 7.02, 7.0, 0.28, [("第一组 · CampusOverflow · v1.0-final", 11, False, MUTED)])
     t(s, 11.9, 7.02, 0.95, 0.28, [(f"{page} / {total}", 11, False, MUTED)], align=PP_ALIGN.RIGHT)
 
 
@@ -124,7 +124,7 @@ line.shadow.inherit = False
 t(s, 0.85, 1.15, 11.5, 0.4, [("《软件工程》课程团队项目 · 答辩", 15, False, RGBColor(0x9A, 0xAB, 0xC2))])
 t(s, 0.85, 1.7, 11.5, 1.05, [("CampusOverflow 校园问答平台", 46, True, WHITE)])
 t(s, 0.85, 2.85, 11.5, 0.5, [("让一个班的提问、回答与教师经验沉淀在一个地方", 20, False, RGBColor(0x6A, 0x9B, 0xF0))])
-t(s, 0.85, 3.65, 11.6, 0.6, [("团队编号 cs2412-team01　｜　仓库 github.com/hbuas-se-2026fall/cs2412-team01-campus-overflow", 13, False, RGBColor(0xBF, 0xCA, 0xD8))])
+t(s, 0.85, 3.65, 11.6, 0.6, [("团队编号 第一组　｜　仓库 github.com/hbuas-se-2026fall/cs2412-team01-campus-overflow", 13, False, RGBColor(0xBF, 0xCA, 0xD8))])
 t(s, 0.85, 4.95, 6.2, 2.0, [
     ("成员与 Scrum 角色", 13, True, RGBColor(0x8C, 0xA0, 0xB9), 0),
     ("韦国超　产品负责人 PO", 15, False, WHITE, 10),
@@ -523,7 +523,7 @@ t(s, 0.85, 3.2, 11.6, 0.5, [("Q & A", 22, False, RGBColor(0x6A, 0x9B, 0xF0))])
 t(s, 0.85, 4.35, 11.6, 1.7, [
     ("仓库　github.com/hbuas-se-2026fall/cs2412-team01-campus-overflow　（标签 v1.0-final）", 13, False, RGBColor(0xBF, 0xCA, 0xD8), 0),
     ("材料　docs/defense/：D1 演示文稿 · D2 总结报告 · D3 过程证据 · D4 测试报告 · D5 协作报告 · D6 演示脚本 · D8 个人声明", 13, False, RGBColor(0xBF, 0xCA, 0xD8), 10),
-    ("团队　cs2412-team01　｜　韦国超 · 冯先顺 · 陈阳 · 宾艺涵 · 张博", 13, False, RGBColor(0xBF, 0xCA, 0xD8), 10),
+    ("团队　第一组　｜　韦国超 · 冯先顺 · 陈阳 · 宾艺涵 · 张博", 13, False, RGBColor(0xBF, 0xCA, 0xD8), 10),
 ])
 note(s, "致谢不计时。留 3 分钟团队问答 + 每人 1 分钟个人抽问。")
 

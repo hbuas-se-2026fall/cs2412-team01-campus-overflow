@@ -1,6 +1,6 @@
 # Product Backlog v1.1
 
-> 项目：CampusOverflow 校园问答平台｜团队：cs2412-team01｜负责人：PO 韦国超（@jingmo2233）
+> 项目：CampusOverflow 校园问答平台｜团队：第一组｜负责人：PO 韦国超（@jingmo2233）
 > 基线：指导书 5.4 节（PB-01 ~ PB-48，共 48 条，**163 故事点**，其中本期承诺 155 点、PB-48 为 Won't 的 8 点）｜本表在 Sprint 0 导入 GitHub Projects，表格视图按 `Rank` 字段排序即优先级顺序。
 > 状态口径见文末「状态说明」。**本表是唯一需求基线**：Issue 标题、Sprint Backlog、评审记录都以此表的 ID 为准。
 

@@ -1,6 +1,6 @@
 # CampusOverflow · 校园问答平台
 
-> 《软件工程》课程贯穿项目 ｜ 团队 cs2412-team01 ｜ 模块化单体 × DDD × Scrum × GitHub 协作
+> 《软件工程》课程贯穿项目 ｜ 团队 第一组 ｜ 模块化单体 × DDD × Scrum × GitHub 协作
 > Java 21 · Spring Boot 3.4 · MySQL 8 · Redis 7 · React 18 · GitHub Actions
 
 ## 0. 项目状态（2026-11-28）
