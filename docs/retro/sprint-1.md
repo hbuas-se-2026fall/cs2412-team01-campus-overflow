@@ -51,7 +51,7 @@
 | :-- | :-- | :-- |
 | 计划 / 完成点数 | 43 / 43 | 看板与 Issue |
 | 速度（Velocity） | **43 点**（首个开发冲刺的基准速度） | 本节 |
-| 燃尽图 | ![Sprint 1 燃尽图](burndown-sprint-1.png) ｜ 数据见 [burndown-sprint-1.xlsx](burndown-sprint-1.xlsx) | 本目录 |
+| 燃尽图 | ![Sprint 1 燃尽图](../scrum/burndown/burndown-sprint-1.png) ｜ 数据见 burndown-sprint-1.xlsx（数据见 `docs/scrum/burndown/sprint-1.csv`） | 本目录 |
 | 合并 PR 数 | 5（#2、#3、#4、#7、#8） | `git log --merges` |
 | PR 平均周转 | **44.5 h**（≈1.9 天；中位 0.5 h；#3/#4 因网络与分支积压滞留 4.6 天） | PR 时间戳 |
 | CI 红灯次数 / 平均恢复 | 【待填：查 Actions 历史，如 3 次 / 6 h】 | Actions |

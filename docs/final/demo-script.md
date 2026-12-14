@@ -14,7 +14,7 @@ cd deploy && docker compose -f docker-compose.prod.yml --env-file .env up -d --b
 | :-- | :-- | :-- |
 | 服务起来 | `docker ps` | mysql/redis/backend healthy，web Up |
 | 首页可访问 | 浏览器打开 `http://<host>:$WEB_PORT/` | 问题列表，无报错 |
-| 演示数据在 | 用 `2023001` / `Campus2026` 登录 | 能看到「红黑树插入新节点后为什么必须旋转？」等 5 个问题 |
+| 演示数据在 | 用 `2023001` / `Campus2026` 登录 | 能看到「红黑树插入新节点后为什么必须旋转？」等 **20 个问题** |
 | 账号可登录 | `admin01`、`T2001`、`TA3001`、`2023001~3` | 密码统一 `Campus2026` |
 | 浏览器预备标签页 | 首页、问题详情、排行榜、通知、Swagger、Actions、Grafana（可选） | 提前登录好，避免现场登录 |
 | 兜底录屏 | 本地录好的 `demo.mp4` | 环境挂了直接放 |
@@ -68,7 +68,7 @@ cd deploy && docker compose -f docker-compose.prod.yml --env-file .env up -d --b
 
 | 文件名 | 页面 | 要拍到的状态 |
 | :-- | :-- | :-- |
-| `01-list.png` | 首页问题列表 | 至少 5 个问题，含标签与分数 |
+| `01-list.png` | 首页问题列表 | 至少 20 个问题，含标签与分数 |
 | `02-detail.png` | 问题详情 | 认证标记 + 已采纳 + 悬赏倒计时同框 |
 | `03-courses.png` | 课程页 | `CS2001 数据结构`（演示课程） |
 | `04-leaderboard.png` | 排行榜 | 周榜有数据 |

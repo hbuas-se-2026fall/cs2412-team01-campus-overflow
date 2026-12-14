@@ -168,7 +168,7 @@ bash deploy/deploy.sh rollback
 | 7 | `GET /api/v1/auth/me` | `200 {"id":11,"username":"20269007",...}` |
 | 8 | 登出后 `GET /api/v1/auth/me` | logout `204` → me `401` |
 
-`demo` profile 数据：1 门课（CS2001）、6 个账号、5 个问题、1 个悬赏；账号 `admin01`/`T2001`/`TA3001`/`2023001~3`，密码 `Campus2026`。
+`demo` profile 数据：1 门课（CS2001）、6 个账号、5 个问题（验收当时；12-09 起为 20 条）、1 个悬赏；账号 `admin01`/`T2001`/`TA3001`/`2023001~3`，密码 `Campus2026`。
 
 ### 8.2 Compose 生产编排（`http://localhost:8088`）
 

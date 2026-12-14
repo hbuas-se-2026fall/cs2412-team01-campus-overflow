@@ -73,6 +73,6 @@
 ## 7. 证据链接
 
 - 破冰文档：`docs/team/hello-*.md`（5 份）+ `docs/team/charter-v1.0.md`
-- 课程页演示：[course-page-live.png](../sprint0/screenshots/course-page-live.png)
-- 团队章程：[charter-v1.0.md](../team/charter-v1.0.md)
+- 课程页演示：[course-page-live.png](../../sprint0/screenshots/course-page-live.png)
+- 团队章程：[charter-v1.0.md](../../team/charter-v1.0.md)
 - 仓库设置与看板截图：待补（`docs/sprint0/screenshots/`）
