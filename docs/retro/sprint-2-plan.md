@@ -57,7 +57,7 @@
 | :-- | :-- | :-- |
 | 计划 / 完成点数 | 42 / 【待填】 | 看板 |
 | 速度 | 【待填：Sprint 2 实际完成点数】 | 本节 |
-| 燃尽图 | ![Sprint 2 燃尽图](burndown-sprint-2.png)（截至 11-12；实际列每日更新，见 [burndown-sprint-2.xlsx](burndown-sprint-2.xlsx)） | 本目录 |
+| 燃尽图 | !Sprint 2 燃尽图（数据见 `docs/scrum/burndown/sprint-2.csv`）（截至 11-12；实际列每日更新，见 burndown-sprint-2.xlsx（已并入 CSV）） | 本目录 |
 | 合并 PR 数 | 【待填：Sprint 2 窗口内的 PR 数】 | `git log --merges` |
 | PR 平均周转 | 【待填：小时】 | PR 时间戳 |
 | CI 红灯次数 / 平均恢复 | 【待填】 | Actions |

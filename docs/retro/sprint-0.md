@@ -44,7 +44,7 @@
 | 指标 | 数值 | 来源 |
 | :-- | :-- | :-- |
 | 计划 / 完成点数 | 13 / 5（PB-02、PB-05 通过；PB-01/03/04 暂缓 8 点） | 看板与 Issue |
-| 燃尽图 | ![Sprint 0 燃尽图](burndown-sprint-0.png) ｜ 数据见 [burndown-sprint-0.xlsx](burndown-sprint-0.xlsx) | 本目录 |
+| 燃尽图 | !Sprint 0 燃尽图（数据见 `docs/scrum/burndown/sprint-0.csv`） ｜ 数据见 burndown-sprint-0.xlsx（已并入 CSV） | 本目录 |
 | 合并 PR 数 | 6（#2 hello-weiguochao、#17 hello-chenyang、#28 hello-xy1897、#80 hello-fengxianshun、#81 hello-zhangbo、#16 章程） | `git log --merges` |
 | 提交数（10-22 ~ 10-27） | 63 | `git rev-list --count --since=2026-10-22 --until=2026-10-28 origin/develop` |
 | CI 红灯次数 / 恢复时长 | 【待填：查 Actions 历史】 | Actions |
