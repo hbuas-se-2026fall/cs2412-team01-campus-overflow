@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api';
 import type { Notification } from '../types';
+import { READ_ALL_CHANNEL } from '../useNotificationUnread';
 
 export function NotificationsPage() {
   const [items, setItems] = useState<Notification[]>([]);
@@ -9,10 +10,17 @@ export function NotificationsPage() {
   const load = () => api.notifications().then((p) => setItems(p.items)).catch(() => undefined);
   useEffect(() => { load(); }, []);
 
+  const readAll = () => api.readAll().then(() => {
+    load();
+    if (typeof BroadcastChannel !== 'undefined') {
+      new BroadcastChannel(READ_ALL_CHANNEL).postMessage('read-all');
+    }
+  });
+
   return (
     <div className="form-page">
       <h1>通知</h1>
-      <button onClick={() => api.readAll().then(load)}>全部标记为已读</button>
+      <button onClick={readAll}>全部标记为已读</button>
       <ul className="plain">
         {items.map((n) => (
           <li key={n.id} className={n.read ? 'muted' : ''}>
