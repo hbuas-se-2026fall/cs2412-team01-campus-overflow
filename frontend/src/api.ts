@@ -101,6 +101,9 @@ export const api = {
 
   questions: (page = 1, courseId?: number) =>
     get<Page<QuestionSummary>>(`/v1/questions?page=${page}${courseId ? `&courseId=${courseId}` : ''}`),
+  /** PB-42 分页：显式带 size=20，与验收标准 GET /questions?page=2&size=20 一致。 */
+  questionPage: (page: number, size = 20) =>
+    get<Page<QuestionSummary>>(`/v1/questions?page=${page}&size=${size}`),
   question: (id: number) => get<QuestionDetail>(`/v1/questions/${id}`),
   ask: (body: { courseId?: number; title: string; body: string; tags: string[] }) =>
     request<{ id: number }>('POST', '/v1/questions', body),
