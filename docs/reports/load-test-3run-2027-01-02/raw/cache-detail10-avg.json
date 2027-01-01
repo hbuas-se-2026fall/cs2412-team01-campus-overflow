@@ -1,0 +1,41 @@
+{
+  "label": "cache-detail10",
+  "path": "/api/v1/questions/1",
+  "concurrency": 10,
+  "duration": 20,
+  "runs": 3,
+  "avg_rps": 1317.2,
+  "avg_p50": 7.4,
+  "avg_p95": 9.9,
+  "avg_p99": 12.0,
+  "max_err": 0,
+  "detail": [
+    {
+      "run": 1,
+      "requests": 25852,
+      "rps": 1292.3,
+      "p50": 7.5,
+      "p95": 10.1,
+      "p99": 12.2,
+      "err": 0.0
+    },
+    {
+      "run": 2,
+      "requests": 26682,
+      "rps": 1333.9,
+      "p50": 7.3,
+      "p95": 9.7,
+      "p99": 12.0,
+      "err": 0.0
+    },
+    {
+      "run": 3,
+      "requests": 26514,
+      "rps": 1325.4,
+      "p50": 7.3,
+      "p95": 9.9,
+      "p99": 11.8,
+      "err": 0.0
+    }
+  ]
+}

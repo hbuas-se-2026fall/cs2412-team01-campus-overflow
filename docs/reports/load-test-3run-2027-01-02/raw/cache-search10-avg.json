@@ -1,0 +1,41 @@
+{
+  "label": "cache-search10",
+  "path": "/api/v1/search/questions?q=%E8%B7%B3%E8%A1%A8",
+  "concurrency": 10,
+  "duration": 20,
+  "runs": 3,
+  "avg_rps": 1555.7,
+  "avg_p50": 6.1,
+  "avg_p95": 9.0,
+  "avg_p99": 11.8,
+  "max_err": 0,
+  "detail": [
+    {
+      "run": 1,
+      "requests": 29545,
+      "rps": 1476.8,
+      "p50": 6.4,
+      "p95": 10.0,
+      "p99": 13.0,
+      "err": 0.0
+    },
+    {
+      "run": 2,
+      "requests": 31863,
+      "rps": 1592.9,
+      "p50": 6.0,
+      "p95": 8.6,
+      "p99": 11.3,
+      "err": 0.0
+    },
+    {
+      "run": 3,
+      "requests": 31955,
+      "rps": 1597.4,
+      "p50": 6.0,
+      "p95": 8.5,
+      "p99": 11.0,
+      "err": 0.0
+    }
+  ]
+}
