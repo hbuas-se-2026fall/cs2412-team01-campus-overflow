@@ -1,0 +1,41 @@
+{
+  "label": "nocache-detail10",
+  "path": "/api/v1/questions/1",
+  "concurrency": 10,
+  "duration": 20,
+  "runs": 3,
+  "avg_rps": 1330.9,
+  "avg_p50": 7.3,
+  "avg_p95": 9.9,
+  "avg_p99": 12.3,
+  "max_err": 0,
+  "detail": [
+    {
+      "run": 1,
+      "requests": 25667,
+      "rps": 1283.0,
+      "p50": 7.5,
+      "p95": 10.5,
+      "p99": 12.9,
+      "err": 0.0
+    },
+    {
+      "run": 2,
+      "requests": 26966,
+      "rps": 1347.8,
+      "p50": 7.2,
+      "p95": 9.6,
+      "p99": 12.6,
+      "err": 0.0
+    },
+    {
+      "run": 3,
+      "requests": 27240,
+      "rps": 1361.9,
+      "p50": 7.1,
+      "p95": 9.5,
+      "p99": 11.4,
+      "err": 0.0
+    }
+  ]
+}
